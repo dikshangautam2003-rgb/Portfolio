@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>About Dikshan Gautam | SEO Specialist, Content Writer & Digital Marketer in Nepal</title>
+<title>About Dikshan Gautam | SEO Specialist, Content Writer &amp; Digital Marketer in Nepal</title>
 <meta name="description" content="Meet Dikshan Gautam, an SEO specialist, content writer and digital marketing professional in Nepal. Explore his SEO experience, published education content, digital marketing work and independent education guide for Nepali students.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Dikshan Gautam">
 <link rel="canonical" href="https://dikshangautam.com.np/about/">
 
-<meta property="og:title" content="About Dikshan Gautam | SEO Specialist & Content Writer">
+<meta property="og:title" content="About Dikshan Gautam | SEO Specialist &amp; Content Writer">
 <meta property="og:description" content="Explore the professional journey, SEO experience, content writing portfolio and independent education platform built by Dikshan Gautam.">
 <meta property="og:url" content="https://dikshangautam.com.np/about/">
 <meta property="og:type" content="profile">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://dikshangautam.com.np/media/og-default.png">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About Dikshan Gautam | SEO Specialist & Content Writer">
+<meta name="twitter:title" content="About Dikshan Gautam | SEO Specialist &amp; Content Writer">
 <meta name="twitter:description" content="SEO, content strategy, digital marketing and independent education research in Nepal.">
 <meta name="twitter:image" content="https://dikshangautam.com.np/media/og-default.png">
 
@@ -36,9 +36,26 @@
 <style>
 .about-page { overflow:hidden; }
 
-/* 1. HERO INTRO WITH SUBTLE ARCHITECTURAL ACCENT */
+/* BREADCRUMB BAR */
+.about-page .breadcrumb-nav {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:.84rem;
+    color:var(--muted, #66727b);
+    margin-bottom:22px;
+}
+.about-page .breadcrumb-nav a {
+    color:var(--muted, #66727b);
+    text-decoration:none;
+}
+.about-page .breadcrumb-nav a:hover {
+    color:var(--accent, #a83b50);
+}
+
+/* 1. HERO INTRO WITH ARCHITECTURAL ACCENT */
 .about-page .about-intro {
-    padding-top:76px;
+    padding-top:56px;
     padding-bottom:64px;
     position:relative;
     border-bottom:1px solid var(--line, #dce1e4);
@@ -50,7 +67,7 @@
 }
 .about-page .about-intro h1 {
     max-width:900px;
-    margin:18px 0;
+    margin:16px 0 18px;
 }
 .about-page .intro-copy {
     max-width:760px;
@@ -127,6 +144,8 @@
     line-height:1.75;
 }
 .about-page .journey-track {
+    list-style:none;
+    margin:0;
     position:relative;
     padding-left:32px;
     display:flex;
@@ -351,6 +370,14 @@
     border-bottom:none;
     padding-bottom:0;
 }
+.about-page .explore-box .plain a {
+    color:var(--ink, #14232f);
+    font-weight:600;
+    text-decoration:none;
+}
+.about-page .explore-box .plain a:hover {
+    color:var(--accent, #a83b50);
+}
 
 /* 8. EDITORIAL STANDARDS: FRAMED 6-CARD GRID */
 .about-page .process-grid {
@@ -400,6 +427,35 @@
     box-shadow:0 10px 26px rgba(20,35,47,.05);
 }
 
+/* 11. CONTACT CTA PANEL (MATCHING HOME / EDUCATION PATTERN) */
+.about-page .contact-cta-box {
+    padding:38px 40px;
+    background:var(--surface, #f1f3f6);
+    border:1px solid var(--line, #dce1e4);
+    border-left:4px solid var(--ink, #14232f);
+    border-radius:6px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+}
+.about-page .contact-cta-copy {
+    max-width:640px;
+}
+.about-page .contact-cta-copy h2 {
+    margin:10px 0 12px;
+}
+.about-page .contact-cta-copy p {
+    margin:0;
+    color:var(--muted, #66727b);
+}
+.about-page .contact-cta-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
 .about-page .about-lead {
     max-width:760px;
     font-size:1.1rem;
@@ -422,7 +478,7 @@
 }
 
 @media(max-width:760px) {
-    .about-page .about-intro { padding-top:48px; }
+    .about-page .about-intro { padding-top:42px; }
     .about-page .about-intro-inner { padding-left:18px; }
     .about-page .about-grid,
     .about-page .work-grid { grid-template-columns:1fr; }
@@ -431,6 +487,7 @@
     .about-page .services-grid,
     .about-page .process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .about-page .achievement-strip { grid-template-columns:1fr; }
+    .about-page .contact-cta-box { padding:28px 24px; }
 }
 
 @media(max-width:480px) {
@@ -457,11 +514,28 @@
       "@type":"Person",
       "@id":"https://dikshangautam.com.np/#person",
       "name":"Dikshan Gautam",
+      "givenName":"Dikshan",
+      "familyName":"Gautam",
       "url":"https://dikshangautam.com.np/about/",
+      "mainEntityOfPage":{"@id":"https://dikshangautam.com.np/about/#profile"},
       "image":"https://dikshangautam.com.np/media/og-default.png",
       "jobTitle":"SEO Specialist, Content Writer and Digital Marketing Professional",
       "email":"hello@dikshangautam.com.np",
+      "nationality":{"@type":"Country","name":"Nepal"},
+      "address":{
+        "@type":"PostalAddress",
+        "addressCountry":"NP"
+      },
       "description":"Dikshan Gautam is a Nepal-based SEO specialist, content writer and digital marketing professional. His work includes search engine optimization, educational content development, AEO, digital marketing and independent education research.",
+      "worksFor":{
+        "@type":"EducationalOrganization",
+        "name":"KIEC Education",
+        "url":"https://kiec.edu.np/"
+      },
+      "alumniOf":{
+        "@type":"Organization",
+        "name":"KrispCall"
+      },
       "knowsAbout":[
         "Search Engine Optimization",
         "Technical SEO",
@@ -480,13 +554,15 @@
         "Career Guidance",
         "Study Abroad"
       ],
-      "sameAs":[]
+      "sameAs":[
+        "https://dikshangautam.com.np/"
+      ]
     },
     {
       "@type":"WebSite",
       "@id":"https://dikshangautam.com.np/#website",
       "url":"https://dikshangautam.com.np/",
-      "name":"Dikshan Gautam",
+      "name":"Dikshan Gautam: Education Guide for Nepal",
       "publisher":{"@id":"https://dikshangautam.com.np/#person"}
     },
     {
@@ -496,6 +572,7 @@
       "name":"About Dikshan Gautam",
       "description":"Professional profile, SEO experience, content writing portfolio and the story behind an independent education information platform for Nepal.",
       "isPartOf":{"@id":"https://dikshangautam.com.np/#website"},
+      "about":{"@id":"https://dikshangautam.com.np/#person"},
       "mainEntity":{"@id":"https://dikshangautam.com.np/#person"}
     },
     {
@@ -533,7 +610,7 @@
 </div>
 </div>
 <a href="/blog/">Blog</a>
-<a href="/about/" aria-current="page">About</a>
+<a class="active" href="/about/" aria-current="page">About</a>
 <a href="/contact/">Contact</a>
 </nav>
 <button aria-expanded="false" aria-label="Open menu" class="menu-btn" type="button">Menu</button>
@@ -553,7 +630,7 @@
 </div>
 </div>
 <a href="/blog/">Blog</a>
-<a href="/about/">About</a>
+<a href="/about/" aria-current="page">About</a>
 <a href="/contact/">Contact</a>
 </div>
 </header>
@@ -563,6 +640,11 @@
 <!-- INTRODUCTION -->
 <section class="section about-intro">
 <div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumb-nav">
+<a href="/">Home</a>
+<span aria-hidden="true">/</span>
+<span>About</span>
+</nav>
 <div class="about-intro-inner">
 <div class="kicker">About Dikshan Gautam · SEO &amp; Digital Marketing</div>
 <h1>Creating meaningful content, improving search visibility and making education easier to understand.</h1>
@@ -590,7 +672,7 @@ I'm Dikshan Gautam, a Nepal-based SEO specialist, content writer and digital mar
 </div>
 
 <div class="about-grid">
-<div class="about-panel">
+<article class="about-panel">
 <h3>My professional journey</h3>
 <p>
 My professional journey began in customer support, where I learned how people communicate, what customers actually need and how to explain complicated information clearly. That experience gave me a practical understanding of communication, problem-solving and digital products.
@@ -601,9 +683,9 @@ Over time, my interests expanded into email marketing, social media, content cre
 <p>
 Today, I work across SEO, content strategy, website optimization and digital marketing. I enjoy researching a topic, understanding the audience behind a search query and turning that research into content that is useful, accessible and discoverable.
 </p>
-</div>
+</article>
 
-<div class="about-panel">
+<article class="about-panel">
 <h3>What drives my work</h3>
 <p>
 I believe good digital communication starts with understanding people. A website should not simply contain information; it should help visitors find what they need, understand their options and take their next step.
@@ -614,13 +696,13 @@ The same principle applies to SEO. Ranking for a keyword is only one part of the
 <p>
 Whether I am writing an educational guide, optimizing a website or planning a marketing campaign, I focus on clarity, usefulness and long-term improvement rather than shortcuts.
 </p>
-</div>
+</article>
 </div>
 </div>
 </section>
 
 <!-- PROFESSIONAL JOURNEY -->
-<section class="section">
+<section class="section" id="experience">
 <div class="container">
 <div class="journey-layout">
 <div class="journey-sticky">
@@ -629,9 +711,9 @@ Whether I am writing an educational guide, optimizing a website or planning a ma
 <p>Different roles have helped me understand communication, audiences, content and the technology behind digital experiences.</p>
 </div>
 
-<div class="journey-track">
+<ol class="journey-track">
 
-<div class="journey-item">
+<li class="journey-item">
 <small>01 · Customer experience</small>
 <h3>Customer Support Associate — KrispCall</h3>
 <p>
@@ -640,9 +722,9 @@ I started my professional career in customer support, working with customers on 
 <p>
 Working with support systems, customer queries and operational workflows also helped me understand how digital products are experienced by real users.
 </p>
-</div>
+</li>
 
-<div class="journey-item">
+<li class="journey-item">
 <small>02 · Marketing communication</small>
 <h3>Freelance Email Marketing</h3>
 <p>
@@ -651,17 +733,17 @@ I expanded into freelance email marketing, working on email content, campaign co
 <p>
 This experience strengthened my copywriting, communication and content-planning skills.
 </p>
-</div>
+</li>
 
-<div class="journey-item">
+<li class="journey-item">
 <small>03 · Social media</small>
 <h3>Social Media Analyst</h3>
 <p>
 My experience as a Social Media Analyst involved working with digital content, analysing social media performance and understanding audience engagement. I developed a better understanding of content positioning, platform-specific communication and the importance of consistency in digital marketing.
 </p>
-</div>
+</li>
 
-<div class="journey-item">
+<li class="journey-item">
 <small>04 · SEO &amp; content</small>
 <h3>Content Writing &amp; SEO — KIEC Education</h3>
 <p>
@@ -670,15 +752,15 @@ My work in the education sector brought together content research, SEO strategy 
 <p>
 My responsibilities include keyword research, on-page optimization, technical SEO analysis, internal linking, metadata improvement, content planning and monitoring organic search performance.
 </p>
-</div>
+</li>
 
-</div>
+</ol>
 </div>
 </div>
 </section>
 
 <!-- SEO RESULTS -->
-<section class="section section-alt">
+<section class="section section-alt" id="seo-experience">
 <div class="container">
 <div class="section-head">
 <div>
@@ -691,28 +773,28 @@ I approach SEO as a combination of research, technical understanding, content qu
 </div>
 
 <div class="seo-bento">
-<div class="seo-card">
+<article class="seo-card">
 <h3>Research before writing</h3>
 <p>
 I begin by understanding what people search for, why they search for it and what kind of information would genuinely help them. Keyword research, competitor analysis and search intent mapping help shape content topics and website structure.
 </p>
-</div>
+</article>
 
-<div class="seo-card">
+<article class="seo-card">
 <h3>Optimization beyond keywords</h3>
 <p>
 My optimization work includes title tags, meta descriptions, heading structures, content relevance, internal linking, URL organization, image optimization and structured data where appropriate. I also look at indexing, crawlability and technical issues that can affect how search engines access website content.
 </p>
-</div>
+</article>
 
-<div class="seo-card">
+<article class="seo-card">
 <h3>Content for search and people</h3>
 <p>
 I develop educational articles, destination guides, informational pages and website copy. I focus on clear explanations, useful examples, logical organization and reliable references rather than writing content simply to repeat keywords.
 </p>
-</div>
+</article>
 
-<div class="seo-card seo-card-wide">
+<article class="seo-card seo-card-wide">
 <h3>SEO, AEO and the changing search experience</h3>
 <p>
 Search is no longer limited to traditional blue links. People increasingly discover information through featured snippets, AI-generated answers and conversational search experiences.
@@ -720,9 +802,9 @@ Search is no longer limited to traditional blue links. People increasingly disco
 <p>
 I therefore consider Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) alongside traditional SEO. This includes answering specific questions clearly, organizing information into meaningful sections, using descriptive headings, adding relevant structured data and establishing useful connections between related pages.
 </p>
-</div>
+</article>
 
-<div class="seo-card seo-card-wide">
+<article class="seo-card seo-card-wide">
 <h3>Measurement and continuous improvement</h3>
 <p>
 I use tools such as Google Search Console, Google Analytics, Semrush and Google Keyword Planner to understand search performance, discover content opportunities and identify pages that need improvement.
@@ -730,7 +812,7 @@ I use tools such as Google Search Console, Google Analytics, Semrush and Google 
 <p>
 Rather than treating SEO as a one-time activity, I believe in reviewing performance, identifying gaps and continuously improving the website.
 </p>
-</div>
+</article>
 </div>
 
 <div class="achievement-strip">
@@ -754,7 +836,7 @@ Performance figures represent reported outcomes from my professional work and ar
 </section>
 
 <!-- SELECTED WORK -->
-<section class="section">
+<section class="section" id="portfolio">
 <div class="container">
 <div class="section-head">
 <div>
@@ -768,7 +850,7 @@ A selection of educational content and destination-related pages I have worked o
 
 <div class="work-grid">
 
-<a class="work-card" href="https://kiec.edu.np/australia/" target="_blank" rel="noopener noreferrer">
+<a class="work-card reveal" href="https://kiec.edu.np/australia/" target="_blank" rel="noopener noreferrer">
 <div>
 <div class="work-category">Study destination · Australia</div>
 <h3>Study in Australia</h3>
@@ -779,7 +861,7 @@ Educational destination content covering information for students researching Au
 <span class="work-link">View published page ↗</span>
 </a>
 
-<a class="work-card" href="https://kiec.edu.np/new-zealand/" target="_blank" rel="noopener noreferrer">
+<a class="work-card reveal" href="https://kiec.edu.np/new-zealand/" target="_blank" rel="noopener noreferrer">
 <div>
 <div class="work-category">Study destination · New Zealand</div>
 <h3>Study in New Zealand</h3>
@@ -790,7 +872,7 @@ Destination-focused educational content developed to help prospective students e
 <span class="work-link">View published page ↗</span>
 </a>
 
-<a class="work-card" href="https://kiec.edu.np/how-to-apply-for-noc-online/" target="_blank" rel="noopener noreferrer">
+<a class="work-card reveal" href="https://kiec.edu.np/how-to-apply-for-noc-online/" target="_blank" rel="noopener noreferrer">
 <div>
 <div class="work-category">Informational guide · Nepal</div>
 <h3>How to Apply for NOC Online in Nepal</h3>
@@ -801,7 +883,7 @@ A practical information resource addressing the online No Objection Certificate 
 <span class="work-link">View published page ↗</span>
 </a>
 
-<a class="work-card" href="https://kiec.edu.np/south-korea/" target="_blank" rel="noopener noreferrer">
+<a class="work-card reveal" href="https://kiec.edu.np/south-korea/" target="_blank" rel="noopener noreferrer">
 <div>
 <div class="work-category">Study destination · South Korea</div>
 <h3>Study in South Korea</h3>
@@ -812,7 +894,7 @@ Educational destination content helping students understand South Korea as a pot
 <span class="work-link">View published page ↗</span>
 </a>
 
-<a class="work-card" href="https://kiec.edu.np/germany/" target="_blank" rel="noopener noreferrer">
+<a class="work-card reveal" href="https://kiec.edu.np/germany/" target="_blank" rel="noopener noreferrer">
 <div>
 <div class="work-category">Study destination · Germany</div>
 <h3>Study in Germany</h3>
@@ -823,7 +905,7 @@ Study destination content designed to make information about German higher educa
 <span class="work-link">View published page ↗</span>
 </a>
 
-<a class="work-card work-card-featured" href="/blog/">
+<a class="work-card work-card-featured reveal" href="/blog/">
 <div>
 <div class="work-category">Independent writing · Research</div>
 <h3>More articles and research</h3>
@@ -843,7 +925,7 @@ These are selected published pages associated with my professional content and S
 </section>
 
 <!-- SERVICES / EXPERTISE -->
-<section class="section section-alt">
+<section class="section section-alt" id="services">
 <div class="container">
 <div class="section-head">
 <div>
@@ -857,53 +939,53 @@ My experience extends beyond writing. I work across different areas of digital m
 
 <div class="services-grid">
 
-<div class="service-card">
+<article class="service-card reveal">
 <span class="service-number">01 / SEARCH</span>
 <h3>Search Engine Optimization</h3>
 <p>
 Keyword research, technical SEO, on-page SEO, content optimization, internal linking, local SEO, search intent analysis and organic performance monitoring.
 </p>
-</div>
+</article>
 
-<div class="service-card">
+<article class="service-card reveal">
 <span class="service-number">02 / CONTENT</span>
 <h3>Content Writing &amp; Strategy</h3>
 <p>
 SEO articles, educational blogs, website copy, landing pages, informational guides, content research, editorial planning and content optimization.
 </p>
-</div>
+</article>
 
-<div class="service-card">
+<article class="service-card reveal">
 <span class="service-number">03 / MARKETING</span>
 <h3>Digital Marketing &amp; Advertising</h3>
 <p>
 Digital campaign planning, audience research, promotional content, paid advertising concepts, campaign communication and performance-oriented marketing activities.
 </p>
-</div>
+</article>
 
-<div class="service-card">
+<article class="service-card reveal">
 <span class="service-number">04 / SOCIAL</span>
 <h3>Social Media Management</h3>
 <p>
 Social media content planning, post copywriting, content calendars, audience engagement, platform management and performance analysis.
 </p>
-</div>
+</article>
 
-<div class="service-card">
+<article class="service-card reveal">
 <span class="service-number">05 / EMAIL</span>
 <h3>Email Marketing</h3>
 <p>
 Email campaign content, newsletters, promotional communication, audience-focused messaging, email copywriting and campaign coordination.
 </p>
-</div>
+</article>
 
-<div class="service-card">
+<article class="service-card reveal">
 <span class="service-number">06 / WEB</span>
 <h3>Website &amp; Content Optimization</h3>
 <p>
 Website content structure, page optimization, metadata, internal navigation, user experience considerations and search-friendly website content.
 </p>
-</div>
+</article>
 
 </div>
 <div style="margin-top:28px">
@@ -913,7 +995,7 @@ Website content structure, page optimization, metadata, internal navigation, use
 </section>
 
 <!-- WHY THIS WEBSITE -->
-<section class="section">
+<section class="section" id="education-platform">
 <div class="container">
 <div class="section-head">
 <div>
@@ -938,24 +1020,24 @@ Instead of focusing on one institution, one course or one destination, the goal 
 </p>
 </div>
 
-<div class="explore-box">
+<aside class="explore-box" aria-label="Education guide topics">
 <h3>What you can explore here</h3>
 <ul class="plain">
-<li><span>Education after SEE</span><small>+2 streams and subject choices</small></li>
-<li><span>Education after +2</span><small>Bachelor's degrees and academic courses</small></li>
-<li><span>Colleges and universities</span><small>Institutions and available programmes</small></li>
-<li><span>Career guidance</span><small>Career paths, qualifications and opportunities</small></li>
-<li><span>Skills and professional learning</span><small>Practical and technical skill courses</small></li>
-<li><span>Study abroad information</span><small>Destinations, requirements and applications</small></li>
-<li><span>Education-related resources</span><small>Processes, guides and useful information</small></li>
+<li><span><a href="/education/academic-courses/">Education after SEE</a></span><small>+2 streams and subject choices</small></li>
+<li><span><a href="/education/academic-courses/">Education after +2</a></span><small>Bachelor's degrees and academic courses</small></li>
+<li><span><a href="/education/colleges-universities/">Colleges and universities</a></span><small>Institutions and available programmes</small></li>
+<li><span><a href="/education/career-guidance/">Career guidance</a></span><small>Career paths, qualifications and opportunities</small></li>
+<li><span><a href="/education/skill-courses/">Skills and professional learning</a></span><small>Practical and technical skill courses</small></li>
+<li><span><a href="/education/study-abroad-guide/">Study abroad information</a></span><small>Destinations, requirements and applications</small></li>
+<li><span><a href="/education/">Education-related resources</a></span><small>Processes, guides and useful information</small></li>
 </ul>
-</div>
+</aside>
 </div>
 </div>
 </section>
 
 <!-- EDITORIAL STANDARDS -->
-<section class="section section-alt">
+<section class="section section-alt" id="editorial-standards">
 <div class="container">
 <div class="section-head">
 <div>
@@ -968,48 +1050,48 @@ The purpose of this platform is to help readers understand their options, not to
 </div>
 
 <div class="process-grid">
-<div class="process-item">
+<article class="process-item">
 <h3>01. Independent research</h3>
 <p>
 I research topics using available official sources, institutional websites, published documents and other relevant references before developing educational content.
 </p>
-</div>
-<div class="process-item">
+</article>
+<article class="process-item">
 <h3>02. Reliable references</h3>
 <p>
 Wherever possible, I link to official university, college, examination board and government websites so readers can check important details themselves.
 </p>
-</div>
-<div class="process-item">
+</article>
+<article class="process-item">
 <h3>03. Clear explanations</h3>
 <p>
 I aim to explain academic terms, admission processes, course structures and educational information in accessible language.
 </p>
-</div>
-<div class="process-item">
+</article>
+<article class="process-item">
 <h3>04. Search-friendly structure</h3>
 <p>
 Content is organized with descriptive headings, relevant internal links, meaningful page titles and structured information to improve usability and discoverability.
 </p>
-</div>
-<div class="process-item">
+</article>
+<article class="process-item">
 <h3>05. Updates and corrections</h3>
 <p>
 Education-related information can change. I aim to review published content and make corrections when updated or more reliable information becomes available.
 </p>
-</div>
-<div class="process-item">
+</article>
+<article class="process-item">
 <h3>06. Reader-first approach</h3>
 <p>
 The objective is to provide useful information, present different options fairly and encourage readers to verify important decisions with the relevant official institutions.
 </p>
-</div>
+</article>
 </div>
 </div>
 </section>
 
 <!-- INDEPENDENCE / DISCLAIMER -->
-<section class="section">
+<section class="section" id="disclosure">
 <div class="container">
 <div class="disclosure-layout">
 <div>
@@ -1061,5 +1143,59 @@ That mindset influences both sides of my work: developing my skills in SEO and d
 </div>
 </section>
 
-<!-- CONTACT (Re-insert your original bottom contact section & footer here) -->
+<!-- CONTACT -->
 <section class="section">
+<div class="container">
+<div class="contact-cta-box">
+<div class="contact-cta-copy">
+<div class="kicker">Get in touch</div>
+<h2>Have a question, feedback or an SEO project in mind?</h2>
+<p>Whether you want to suggest a correction on an education guide or discuss search engine optimization and content strategy, feel free to reach out.</p>
+</div>
+<div class="contact-cta-actions">
+<a class="btn btn-primary" href="/contact/">Contact me ↗</a>
+<a class="btn btn-ghost" href="/education/">Explore Education</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="container footer-top">
+<div class="footer-brand">
+<a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark.png" width="34" height="34"/><span class="brand-word" style="color:#fff">Dikshan <em>Gautam</em></span></a>
+<p>An independent education guide for Nepali students, built by Dikshan Gautam, a student and SEO specialist in Nepal.</p>
+</div>
+<div class="footer-col">
+<div class="footer-label">Explore</div>
+<a href="/about/">About</a>
+<a href="/blog/">Blog</a>
+<a href="/services/">Work with me</a>
+<a href="/contact/">Contact</a>
+</div>
+<div class="footer-col">
+<div class="footer-label">Education</div>
+<a href="/education/colleges-universities/">Colleges &amp; Universities</a>
+<a href="/education/academic-courses/">Academic Courses</a>
+<a href="/education/career-guidance/">Career Guidance</a>
+<a href="/education/skill-courses/">Skill Courses</a>
+<a href="/education/study-abroad-guide/">Study Abroad Guide</a>
+<a href="/education/consultancy/">Consultancy</a>
+</div>
+<div class="footer-col">
+<div class="footer-label">Contact</div>
+<a class="footer-mail" href="mailto:hello@dikshangautam.com.np">hello@dikshangautam.com.np</a>
+<a href="/contact/" style="margin-top:14px">Send a message ↗</a>
+</div>
+</div>
+<div class="container footer-bottom">
+<span>© <span data-year="">2026</span> Dikshan Gautam</span>
+<span>Education guide for Nepal</span>
+</div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
