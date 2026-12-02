@@ -4,6 +4,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE_URL = 'https://dikshangautam.com.np';
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const OG_DEFAULT = '/media/og-default.png';
+const BLOG_FALLBACK = 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=2400&q=88';
+// Pages with fewer words than this stay reachable but are kept out of Google's index and the sitemap until they are written properly.
+const MIN_INDEX_WORDS = 150;
+const AUTHOR = { '@type': 'Person', '@id': PERSON_ID, name: 'Dikshan Gautam', url: `${SITE_URL}/about/` };
+const WEBSITE_REF = { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE_URL}/`, name: 'Dikshan Gautam: Education Guide for Nepal' };
 const SECTION_CONFIG = [
   {
     slug: 'colleges-universities',
@@ -297,6 +305,19 @@ function absoluteUrl(value = '') {
   return `${SITE_URL}${value.startsWith('/') ? value : '/' + value}`;
 }
 
+function wordCount(text = '') { return (String(text).match(/[\p{L}\p{N}']+/gu) || []).length; }
+function isThin(item) { return wordCount(item.body) < MIN_INDEX_WORDS; }
+function sized(url, w) {
+  if (!/images\.unsplash\.com/.test(url || '')) return url;
+  return url.replace(/([?&])w=\d+/, '$1w=' + w).replace(/([?&])q=\d+/, '$1q=75');
+}
+function lastModified(item) { return item.sources?.last_verified || item.date || ''; }
+function responsiveImg(url, alt, { w = 640, h = 420, sizes = '(max-width:760px) 100vw, 380px' } = {}) {
+  const remote = /images\.unsplash\.com/.test(url || '');
+  const srcset = remote ? ` srcset="${esc(sized(url, 480))} 480w, ${esc(sized(url, 800))} 800w, ${esc(sized(url, 1200))} 1200w" sizes="${sizes}"` : '';
+  return `<img loading="lazy" decoding="async" width="${w}" height="${h}" alt="${esc(alt)}" src="${esc(sized(url, w))}"${srcset}>`;
+}
+
 function slugList(value = '') {
   return String(value).split(',').map(v => v.trim()).filter(Boolean);
 }
@@ -355,21 +376,20 @@ function siteHeader(active = '') {
   const blogActive = active === 'blog' ? ' active' : '';
   return `<header class="site-header">
 <div class="container header-inner">
-<a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark.png"/><span class="brand-word">Dikshan <em>Gautam</em></span></a>
+<a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark.png" width="34" height="34"/><span class="brand-word">Dikshan <em>Gautam</em></span></a>
 <nav aria-label="Primary navigation" class="nav">
-<a href="/">Home</a><a href="/services/">Services</a>
+<a href="/">Home</a>
 <div class="dropdown"><button class="${educationActive.trim()}" aria-expanded="false" aria-haspopup="true" type="button">Education <span>▾</span></button>
 <div class="dropdown-panel">
 ${SECTION_CONFIG.map(s => `<a href="/education/${s.slug}/">${esc(s.name)}</a>`).join('')}
 <a href="/education/">Education home</a>
 </div></div>
 <a class="${blogActive}" href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
-<a class="btn btn-primary header-cta" href="/contact/">Let's talk ↗</a>
 </nav>
 <button aria-expanded="false" aria-label="Open menu" class="menu-btn" type="button">Menu</button>
 </div>
 <div class="mobile-nav container">
-<a href="/">Home</a><a href="/services/">Services</a>
+<a href="/">Home</a>
 <div class="mobile-education"><button class="mobile-education-toggle" type="button" aria-expanded="false">Education <span>▾</span></button>
 <div class="mobile-sub">
 ${SECTION_CONFIG.map(s => `<a href="/education/${s.slug}/">${esc(s.name)}</a>`).join('')}
@@ -381,19 +401,47 @@ ${SECTION_CONFIG.map(s => `<a href="/education/${s.slug}/">${esc(s.name)}</a>`).
 
 function siteFooter() {
   return `<footer class="site-footer"><div class="container footer-top">
-<div class="footer-brand"><a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark.png"/><span class="brand-word" style="color:#fff">Dikshan <em>Gautam</em></span></a><p>SEO, websites, content and digital work for businesses in Nepal.</p></div>
-<div class="footer-col"><div class="footer-label">Explore</div><a href="/services/">SEO services</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div>
+<div class="footer-brand"><a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark.png" width="34" height="34"/><span class="brand-word" style="color:#fff">Dikshan <em>Gautam</em></span></a><p>An independent education guide for Nepali students, built by Dikshan Gautam, a student and SEO specialist in Nepal.</p></div>
+<div class="footer-col"><div class="footer-label">Explore</div><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/services/">Work with me</a><a href="/contact/">Contact</a></div>
 <div class="footer-col"><div class="footer-label">Education</div>
 ${SECTION_CONFIG.map(s => `<a href="/education/${s.slug}/">${esc(s.name)}</a>`).join('')}
 </div>
-<div class="footer-col"><div class="footer-label">Contact</div><a class="footer-mail" href="mailto:hello@dikshangautam.com.np">hello@dikshangautam.com.np</a><a href="/contact/" style="margin-top:14px">Start a project ↗</a></div>
-</div><div class="container footer-bottom"><span>© <span data-year="">2026</span> Dikshan Gautam</span><span>Nepal · SEO · Websites · Content · Video</span></div></footer><script src="/js/site.js"></script>`;
+<div class="footer-col"><div class="footer-label">Contact</div><a class="footer-mail" href="mailto:hello@dikshangautam.com.np">hello@dikshangautam.com.np</a><a href="/contact/" style="margin-top:14px">Send a message ↗</a></div>
+</div><div class="container footer-bottom"><span>© <span data-year="">2026</span> Dikshan Gautam</span><span>Education guide for Nepal</span></div></footer><script src="/js/site.js"></script>`;
 }
 
-function head({title, description, url, type='website', image='', schemas=[], publishedTime=''}) {
-  const ogImage = image ? `<meta property="og:image" content="${esc(absoluteUrl(image))}">` : '';
-  const articleMeta = publishedTime ? `<meta property="article:published_time" content="${esc(publishedTime)}">` : '';
-  return `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:type" content="${type}"><meta property="og:site_name" content="Dikshan Gautam"><meta property="og:locale" content="en_NP"><meta name="twitter:card" content="summary_large_image">${articleMeta}${ogImage}<link rel="canonical" href="${esc(url)}"><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style-premium.css">${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('')}</head>`;
+function head({title, description, url, type='website', image='', schemas=[], publishedTime='', modifiedTime='', robots='', preload=''}) {
+  const ogUrl = absoluteUrl(sized(image || OG_DEFAULT, 1200));
+  const parts = [
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}">`,
+    robots ? `<meta name="robots" content="${robots}">` : '<meta name="robots" content="index,follow,max-image-preview:large">',
+    '<meta name="author" content="Dikshan Gautam">',
+    `<link rel="canonical" href="${esc(url)}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:type" content="${type}">`,
+    '<meta property="og:site_name" content="Dikshan Gautam">',
+    '<meta property="og:locale" content="en_NP">',
+    `<meta property="og:image" content="${esc(ogUrl)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
+    `<meta name="twitter:image" content="${esc(ogUrl)}">`,
+    publishedTime ? `<meta property="article:published_time" content="${esc(publishedTime)}">` : '',
+    modifiedTime ? `<meta property="article:modified_time" content="${esc(modifiedTime)}">` : '',
+    '<meta name="theme-color" content="#14232f">',
+    '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    preload ? `<link rel="preload" as="image" href="${esc(sized(preload, 1600))}" fetchpriority="high">` : '',
+    '<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">',
+    '<link rel="stylesheet" href="/assets/style-editorial.css">',
+    ...schemas.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`)
+  ].filter(Boolean);
+  return `<head>${parts.join('')}</head>`;
 }
 
 function breadcrumbs(items) {
@@ -425,11 +473,15 @@ function educationSchema(item, url) {
     headline: item.title,
     description: item.description || '',
     articleSection: item.section || '',
-    author: { '@type': 'Person', name: 'Dikshan Gautam', url: SITE_URL + '/' },
+    author: AUTHOR,
+    publisher: AUTHOR,
+    isPartOf: WEBSITE_REF,
+    inLanguage: 'en',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     ...(keywords ? { keywords } : {}),
     ...(item.date ? { datePublished: item.date } : {}),
-    ...(item.featured_image ? { image: absoluteUrl(item.featured_image) } : {})
+    ...(lastModified(item) ? { dateModified: lastModified(item) } : {}),
+    image: absoluteUrl(sized(item.featured_image || OG_DEFAULT, 1200))
   };
 
   if (pageType === 'College / University' && item.official_url) {
@@ -451,16 +503,20 @@ function blogSchema(item, url) {
     headline: item.title,
     description: item.description || '',
     articleSection: item.category || '',
-    author: { '@type': 'Person', name: 'Dikshan Gautam', url: SITE_URL + '/' },
+    author: AUTHOR,
+    publisher: AUTHOR,
+    isPartOf: WEBSITE_REF,
+    inLanguage: 'en',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     ...(keywords ? { keywords } : {}),
     ...(item.date ? { datePublished: item.date } : {}),
-    ...(item.featured_image ? { image: absoluteUrl(item.featured_image) } : {})
+    ...(lastModified(item) ? { dateModified: lastModified(item) } : {}),
+    image: absoluteUrl(sized(item.featured_image || OG_DEFAULT, 1200))
   };
 }
 
 function articleMeta(item) {
-  return [item.page_type, item.section, item.date].filter(Boolean).map(v => `<span>${esc(v)}</span>`).join('');
+  return [item.date].filter(Boolean).map(v => `<span>${esc(v)}</span>`).join('');
 }
 
 // Detail pages intentionally render only reader-facing content. SEO/AI/search/source fields remain backend/build metadata.
@@ -491,15 +547,15 @@ function educationDetail(item, allEducation, allBlog) {
 
   const blogLinks = blogAuto.length ? `<section class="section"><div class="container"><div class="section-head"><div><div class="kicker">From the blog</div><h2>Related reading.</h2></div><p>Supporting articles that can help with the wider decision.</p></div><div class="grid-3">${blogAuto.map(x => `<a class="article" href="/blog/${x.slug}/"><div class="article-body"><span class="cat">${esc(x.category || 'Article')}</span><h3>${esc(x.title)}</h3><p>${esc(x.description || '')}</p><span class="go">Read article ↗</span></div></a>`).join('')}</div></div></section>` : '';
 
-  return `<!doctype html><html lang="en">${head({title,description,url,image:hero,schemas,publishedTime:item.date})}<body>
+  return `<!doctype html><html lang="en">${head({title,description,url,image:hero,schemas,publishedTime:item.date,modifiedTime:lastModified(item),robots:isThin(item)?'noindex,follow':'',preload:hero})}<body>
 <!-- CMS-GENERATED: education/${esc(item.slug)} -->
 ${siteHeader('education')}
 <main>
-<section class="hero"><div class="hero-media" style="background-image:url('${esc(hero)}')"></div><div class="hero-overlay"></div><div class="container hero-content">
+<section class="hero"><div class="hero-media" style="background-image:url('${esc(sized(hero,1600))}')"></div><div class="hero-overlay"></div><div class="container hero-content">
 <div class="kicker">${esc(section.name)}${item.page_type ? ` · ${esc(item.page_type)}` : ''}</div>
-<h1>${inline(item.title)}</h1><div class="article-meta">${articleMeta(item)}</div>
+<h1>${inline(item.title)}</h1><div class="article-meta">${articleMeta(item)}</div><p class="byline">By <a href="/about/">Dikshan Gautam</a>${lastModified(item) ? ` · Last checked ${esc(lastModified(item))}` : ''}</p>
 </div></section>
-<section class="section"><div class="container education-article-layout"><article class="prose">${markdownToHtml(item.body || '')}</article><aside class="education-aside"><div class="aside-label">Research path</div><a href="/education/${section.slug}/">${esc(section.name)} ↗</a>${parent ? `<div class="aside-label">Parent guide</div><a href="${pageUrl(parent)}">${esc(parent.title)} ↗</a>` : ''}</aside></div></section>
+<section class="section"><div class="container education-article-layout"><article class="prose">${isThin(item) ? '<p class="notice">This guide is a short overview. It is being expanded with eligibility, fees, colleges and official sources.</p>' : ''}${markdownToHtml(item.body || '')}</article><aside class="education-aside"><div class="aside-label">Research path</div><a href="/education/${section.slug}/">${esc(section.name)} ↗</a>${parent ? `<div class="aside-label">Parent guide</div><a href="${pageUrl(parent)}">${esc(parent.title)} ↗</a>` : ''}</aside></div></section>
 ${related}${blogLinks}
 <section class="section section-alt"><div class="container"><div class="cta-panel reveal"><div><div class="kicker">Keep researching</div><h2>Need another education topic?</h2></div><div><p>Browse the wider Education desk or read supporting articles on the blog.</p><a class="btn btn-orange" href="/education/">Explore Education ↗</a></div></div></div></section>
 </main>${siteFooter()}</body></html>`;
@@ -507,14 +563,14 @@ ${related}${blogLinks}
 
 function card(item, section) {
   const image = imageFor(item, section.image);
-  return `<a class="feature-card reveal" href="${pageUrl(item)}"><div class="feature-media"><img loading="lazy" alt="${esc(item.title)}" src="${esc(image)}"></div><div class="feature-body"><div class="feature-eyebrow">${esc(item.page_type || section.name)}</div><h3>${esc(item.title)}</h3><p>${esc(item.description || '')}</p><span class="feature-link">Open page ↗</span></div></a>`;
+  return `<a class="feature-card reveal" href="${pageUrl(item)}"><div class="feature-media">${responsiveImg(image, item.title)}</div><div class="feature-body"><div class="feature-eyebrow">${esc(item.page_type || section.name)}</div><h3>${esc(item.title)}</h3><p>${esc(item.description || '')}</p><span class="feature-link">Open page ↗</span></div></a>`;
 }
 
 function educationSectionPage(section, items) {
   const url = absoluteUrl(`/education/${section.slug}/`);
   const schemas = [
     breadcrumbs([{name:'Home',url:'/'},{name:'Education',url:'/education/'},{name:section.name,url:`/education/${section.slug}/`}]),
-    {'@context':'https://schema.org','@type':'CollectionPage','name':section.title,'description':section.description,'url':url}
+    {'@context':'https://schema.org','@type':'CollectionPage','name':section.title,'description':section.description,'url':url,'isPartOf':WEBSITE_REF,'mainEntity':{'@type':'ItemList','itemListElement':items.filter(x=>!isThin(x)).map((x,i)=>({'@type':'ListItem','position':i+1,'name':x.title,'url':absoluteUrl(pageUrl(x))}))}}
   ];
 
   // Academic Courses is intentionally split into two study-level groups.
@@ -556,19 +612,19 @@ ${renderCourseGroup(
 )}`;
   } else {
     const cards = items.map(item => card(item, section)).join('\n');
-    content = `<div class="grid-3 cms-generated-grid">${cards || '<div class="empty-state"><h3>No published pages yet.</h3><p>Create the first page for this section in Pages CMS.</p></div>'}</div>`;
+    content = `<div class="grid-3 cms-generated-grid">${cards || '<div class="empty-state"><h3>Guides are on the way.</h3><p>This section is being written. Check back soon.</p></div>'}</div>`;
   }
 
-  return `<!doctype html><html lang="en">${head({title:`${section.title} | Dikshan Gautam`,description:section.description,url,image:section.image,schemas})}<body>
+  return `<!doctype html><html lang="en">${head({title:`${section.title} | Dikshan Gautam`,description:section.description,url,image:section.image,schemas,preload:section.image})}<body>
 <!-- SITE-GENERATED: education-section/${section.slug} -->
 ${siteHeader('education')}
 <main>
-<section class="hero"><div class="hero-media" style="background-image:url('${esc(section.image)}')"></div><div class="hero-overlay"></div><div class="container hero-content">
+<section class="hero"><div class="hero-media" style="background-image:url('${esc(sized(section.image,1600))}')"></div><div class="hero-overlay"></div><div class="container hero-content">
 <div class="kicker">${esc(section.kicker)} · Education</div><h1>${esc(section.title)}</h1><p class="hero-lede">${esc(section.description)}</p>
 <div class="hero-actions"><a class="btn btn-primary" href="#education-list">Browse pages ↗</a><a class="btn btn-light" href="/education/">All Education</a></div>
 </div></section>
 <section class="section" id="education-list"><div class="container">
-<div class="section-head"><div><div class="kicker">Education desk</div><h2>Research pages, organized by study level.</h2></div><p>Every entry below is a full Education page. Add or update one through Pages CMS and the build will place it in the appropriate group automatically.</p></div>
+<div class="section-head"><div><div class="kicker">In this section</div><h2>Guides to read next.</h2></div><p>Each guide links to related courses, institutions and supporting reading.</p></div>
 ${content}
 </div></section>
 <section class="section section-alt"><div class="container"><div class="cta-panel"><div><div class="kicker">Need another topic?</div><h2>Explore the wider Education desk.</h2></div><div><p>Move between institutions, courses, careers, skills, destinations and consultancy research.</p><a class="btn btn-orange" href="/education/">View Education ↗</a></div></div></div></section>
@@ -577,20 +633,20 @@ ${content}
 
 function educationHomePage(allEducation) {
   const url = absoluteUrl('/education/');
-  const schemas=[breadcrumbs([{name:'Home',url:'/'},{name:'Education',url:'/education/'}]),{'@context':'https://schema.org','@type':'CollectionPage','name':'Education | Dikshan Gautam','description':'Practical education research pages for Nepali students.','url':url}];
-  const sectionCards=SECTION_CONFIG.map((s,i)=>`<a class="feature-card reveal" href="/education/${s.slug}/"><div class="feature-media"><img loading="lazy" alt="${esc(s.name)}" src="${esc(s.image)}"></div><div class="feature-body"><div class="feature-eyebrow">0${i+1} · ${esc(s.kicker)}</div><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="feature-link">Explore section ↗</span></div></a>`).join('\n');
+  const schemas=[breadcrumbs([{name:'Home',url:'/'},{name:'Education',url:'/education/'}]),{'@context':'https://schema.org','@type':'CollectionPage','name':'Education in Nepal','description':'Practical guides to education in Nepal for Nepali students.','url':url,'isPartOf':WEBSITE_REF,'mainEntity':{'@type':'ItemList','itemListElement':SECTION_CONFIG.map((x,i)=>({'@type':'ListItem','position':i+1,'name':x.name,'url':absoluteUrl('/education/'+x.slug+'/')}))}}];
+  const sectionCards=SECTION_CONFIG.map((s,i)=>`<a class="feature-card reveal" href="/education/${s.slug}/"><div class="feature-media">${responsiveImg(s.image, s.name)}</div><div class="feature-body"><div class="feature-eyebrow">${esc(s.kicker)}</div><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="feature-link">Explore section ↗</span></div></a>`).join('\n');
   const latest=allEducation.slice(0,6).map(x=>card(x,sectionByName(x.section))).join('\n');
-  return `<!doctype html><html lang="en">${head({title:'Education Research for Nepali Students | Dikshan Gautam',description:'Research colleges, courses, careers, skills, study abroad destinations and education consultancies through practical SEO-focused guides for Nepali students.',url,image:SECTION_CONFIG[1].image,schemas})}<body>
+  return `<!doctype html><html lang="en">${head({title:'Education in Nepal: Colleges, Courses & Careers | Dikshan Gautam',description:'Free, sourced guides to colleges, courses, careers, skills, study abroad and consultancies in Nepal, written for Nepali students and their families.',url,image:SECTION_CONFIG[1].image,schemas,preload:SECTION_CONFIG[1].image})}<body>
 <!-- SITE-GENERATED: education-home -->
 ${siteHeader('education')}
 <main>
-<section class="hero"><div class="hero-media" style="background-image:url('${esc(SECTION_CONFIG[1].image)}')"></div><div class="hero-overlay"></div><div class="container hero-content">
-<div class="kicker">Education desk · Nepal</div><h1>Education research, organized around the decision.</h1><p class="hero-lede">Find practical pages about colleges, academic courses, careers, skills, study abroad and education consultancies — with the important details kept in one place.</p>
+<section class="hero"><div class="hero-media" style="background-image:url('${esc(sized(SECTION_CONFIG[1].image,1600))}')"></div><div class="hero-overlay"></div><div class="container hero-content">
+<div class="kicker">Education guide · Nepal</div><h1>Choose your college, course and career with confidence.</h1><p class="hero-lede">Practical guides to colleges, courses, careers, skills, study abroad and consultancies in Nepal, with the details that matter kept in one place.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="#sections">Explore Education ↗</a><a class="btn btn-light" href="/blog/">Read the blog</a></div>
 </div></section>
-<section class="section" id="sections"><div class="container"><div class="section-head"><div><div class="kicker">One Education system</div><h2>Six sections. One publishing model.</h2></div><p>Every page is created through the same CMS collection. Sections organize the research; they do not create separate content systems.</p></div><div class="education-grid-v3">${sectionCards}</div></div></section>
-<section class="section section-alt"><div class="container"><div class="section-head"><div><div class="kicker">Latest Education pages</div><h2>Start with a specific question.</h2></div><p>New Education pages published through Pages CMS appear here automatically.</p></div><div class="grid-3">${latest || '<div class="empty-state"><h3>No published Education pages yet.</h3><p>Create your first page in Pages CMS.</p></div>'}</div></div></section>
-<section class="section"><div class="container"><div class="split"><div><div class="kicker">How to use the desk</div><h2>Choose a section, then follow the page trail.</h2></div><div><p class="lead">A course page can point to colleges. A college page can point to courses. A destination can point to consultancies and supporting articles. The CMS fields make those relationships explicit without forcing every page to link to a blog post.</p><div class="rule-note"><b>01</b><span>Page → related Education → supporting Blog article</span></div></div></div></div></section>
+<section class="section" id="sections"><div class="container"><div class="section-head"><div><div class="kicker">The guide</div><h2>Six sections that connect.</h2></div><p>Start in any section. Guides link onward to related courses, institutions and reading.</p></div><div class="education-grid-v3">${sectionCards}</div></div></section>
+<section class="section section-alt"><div class="container"><div class="section-head"><div><div class="kicker">Recently added</div><h2>Start with a specific question.</h2></div><p>The newest guides added to the site.</p></div><div class="grid-3">${latest || '<div class="empty-state"><h3>Guides are on the way.</h3><p>Check back soon.</p></div>'}</div></div></section>
+<section class="section"><div class="container"><div class="split"><div><div class="kicker">How the guide connects</div><h2>Choose a section, then follow the trail.</h2></div><div><p class="lead">A course guide can point to colleges. A college can point to courses. A destination can point to consultancies and supporting articles, so each answer leads to the next question.</p><div class="rule-note"><span>Guide → related guides → supporting article</span></div></div></div></div></section>
 </main>${siteFooter()}</body></html>`;
 }
 
@@ -599,13 +655,13 @@ function blogDetail(item) {
   const url=absoluteUrl(`/blog/${item.slug}/`);
   const title=item.seo?.title || `${item.title} | Dikshan Gautam`;
   const description=item.seo?.description || item.description || '';
-  const hero=item.featured_image || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=2400&q=88';
+  const hero=item.featured_image || BLOG_FALLBACK;
   const schemas=[breadcrumbs([{name:'Home',url:'/'},{name:'Blog',url:'/blog/'},{name:item.title,url:`/blog/${item.slug}/` }]),blogSchema(item,url)];
-  return `<!doctype html><html lang="en">${head({title,description,url,type:'article',image:hero,schemas,publishedTime:item.date})}<body>
+  return `<!doctype html><html lang="en">${head({title,description,url,type:'article',image:hero,schemas,publishedTime:item.date,modifiedTime:lastModified(item),robots:isThin(item)?'noindex,follow':'',preload:hero})}<body>
 <!-- CMS-GENERATED: blog/${esc(item.slug)} -->
 ${siteHeader('blog')}
 <main>
-<section class="hero"><div class="hero-media" style="background-image:url('${esc(hero)}')"></div><div class="hero-overlay"></div><div class="container hero-content">
+<section class="hero"><div class="hero-media" style="background-image:url('${esc(sized(hero,1600))}')"></div><div class="hero-overlay"></div><div class="container hero-content">
 <div class="kicker">Journal · ${esc(item.category || 'Article')}</div><h1>${inline(item.title)}</h1><div class="article-meta">${item.category ? `<span>${esc(item.category)}</span>` : ''}${item.date ? `<span>${esc(item.date)}</span>` : ''}</div>
 </div></section>
 <section class="section"><div class="container"><article class="prose">${markdownToHtml(item.body || '')}</article></div></section>
@@ -616,16 +672,16 @@ ${siteHeader('blog')}
 function blogArchivePage(allBlog) {
   const url=absoluteUrl('/blog/');
   const schemas=[breadcrumbs([{name:'Home',url:'/'},{name:'Blog',url:'/blog/'}])];
-  const cards=allBlog.map((item,i)=>`<a class="article reveal" href="/blog/${item.slug}/"><div class="article-media"><img loading="lazy" alt="${esc(item.title)}" src="${esc(item.featured_image || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=82')}"></div><div class="article-body"><span class="cat">${esc(item.category || 'Article')}</span><h2>${esc(item.title)}</h2><p>${esc(item.description || '')}</p><span class="go">Read article ↗</span></div></a>`).join('\n');
-  return `<!doctype html><html lang="en">${head({title:'SEO, Website & Digital Marketing Insights | Dikshan Gautam',description:'Practical SEO, website and digital marketing insights by Dikshan Gautam, written to help readers understand search, websites, content and education research.',url,schemas})}<body>
+  const cards=allBlog.map((item,i)=>`<a class="article reveal" href="/blog/${item.slug}/"><div class="article-media">${responsiveImg(item.featured_image || BLOG_FALLBACK, item.title)}</div><div class="article-body"><span class="cat">${esc(item.category || 'Article')}</span><h2>${esc(item.title)}</h2><p>${esc(item.description || '')}</p><span class="go">Read article ↗</span></div></a>`).join('\n');
+  return `<!doctype html><html lang="en">${head({title:'SEO, Website & Digital Marketing Insights | Dikshan Gautam',description:'Practical SEO, website and digital marketing insights by Dikshan Gautam, written to help readers understand search, websites, content and education research.',url,schemas,preload:BLOG_FALLBACK})}<body>
 <!-- SITE-GENERATED: blog-archive -->
 ${siteHeader('blog')}
 <main class="blog-archive">
-<section class="hero"><div class="hero-media" style="background-image:url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=2400&q=88')"></div><div class="hero-overlay"></div><div class="container hero-content">
+<section class="hero"><div class="hero-media" style="background-image:url('${esc(sized(BLOG_FALLBACK,1600))}')"></div><div class="hero-overlay"></div><div class="container hero-content">
 <div class="kicker">Journal · SEO · Web · Content</div><h1>Useful notes for search, websites and digital work.</h1><p class="hero-lede">Practical articles designed to answer the next question, explain the system behind the page and give you something useful to apply.</p>
 <div class="hero-tags"><span>Search</span><span>Websites</span><span>Content</span><span>Education</span></div></div></section>
-<section class="section"><div class="container"><div class="section-head"><div><div class="kicker">Latest writing</div><h2>A simple archive, built for useful reading.</h2></div><p>Every article is managed from the same Pages CMS collection, with its own slug, featured image, content and SEO fields.</p></div>
-<div class="grid-2 blog-grid cms-generated-grid">${cards || '<div class="empty-state"><h3>No published articles yet.</h3><p>Create the first article in Pages CMS.</p></div>'}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div><div class="kicker">Latest writing</div><h2>A simple archive, built for useful reading.</h2></div><p>Each article is written to answer one question clearly.</p></div>
+<div class="grid-2 blog-grid cms-generated-grid">${cards || '<div class="empty-state"><h3>Articles are on the way.</h3><p>Check back soon.</p></div>'}</div></div></section>
 </main>${siteFooter()}</body></html>`;
 }
 
@@ -694,7 +750,7 @@ function updateHomepageEducationModule(allEducation) {
   if(a<0||b<a) return;
   const cards=SECTION_CONFIG.map((s,i)=>{
     const count=allEducation.filter(x=>x.section===s.name).length;
-    return `<a class="feature-card reveal" href="/education/${s.slug}/"><div class="feature-media"><img loading="lazy" alt="${esc(s.name)}" src="${esc(s.image)}"></div><div class="feature-body"><div class="feature-eyebrow">0${i+1} · ${esc(s.kicker)}</div><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="feature-link">${count} published page${count===1?'':'s'} ↗</span></div></a>`;
+    return `<a class="feature-card reveal" href="/education/${s.slug}/"><div class="feature-media">${responsiveImg(s.image, s.name)}</div><div class="feature-body"><div class="feature-eyebrow">${esc(s.kicker)}</div><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="feature-link">${count} guide${count===1?'':'s'} ↗</span></div></a>`;
   }).join('\n');
   html=html.slice(0,a)+start+'\n'+cards+'\n'+end+html.slice(b+end.length);
   fs.writeFileSync(file,html,'utf8');
@@ -714,14 +770,15 @@ function updateHomepageBlogModule(allBlog) {
 }
 
 function writeSitemap(allEducation,allBlog) {
-  const staticUrls=['/','/services/','/about/','/contact/','/education/','/blog/'];
-  const sectionUrls=SECTION_CONFIG.map(s=>`/education/${s.slug}/`);
-  const eduUrls=allEducation.map(x=>pageUrl(x));
-  const blogUrls=allBlog.map(x=>`/blog/${x.slug}/`);
-  const urls=[...staticUrls,...sectionUrls,...eduUrls,...blogUrls];
+  const entries=[
+    ...['/','/about/','/services/','/contact/','/education/','/blog/'].map(u=>({u})),
+    ...SECTION_CONFIG.map(x=>({u:`/education/${x.slug}/`})),
+    ...allEducation.filter(x=>!isThin(x)).map(x=>({u:pageUrl(x),m:lastModified(x)})),
+    ...allBlog.filter(x=>!isThin(x)).map(x=>({u:`/blog/${x.slug}/`,m:lastModified(x)}))
+  ];
   const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u=>`  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}
+${entries.map(e=>`  <url><loc>${SITE_URL}${e.u}</loc>${e.m?`<lastmod>${e.m}</lastmod>`:''}</url>`).join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(ROOT,'sitemap.xml'),xml,'utf8');
@@ -755,4 +812,6 @@ updateHomepageEducationModule(education);
 updateHomepageBlogModule(blog);
 writeSitemap(education,blog);
 
+const thin=[...education,...blog].filter(isThin);
+if(thin.length) console.log(`[SEO] ${thin.length} page(s) under ${MIN_INDEX_WORDS} words are set to noindex and left out of the sitemap: ${thin.map(x=>x.slug).join(', ')}`);
 console.log(`[CMS] Build complete. Education pages: ${education.length}. Blog articles: ${blog.length}. Sections: ${SECTION_CONFIG.length}.`);
