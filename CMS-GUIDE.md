@@ -118,3 +118,20 @@ Unpublished CMS entries are not generated or listed.
 Older Education section URLs are retained as lightweight redirects so existing links can move to the new architecture without remaining visible in navigation.
 
 Do not manually recreate the old Education collections. Use the single `Education` collection.
+
+## New in the December 2026 upgrade
+
+**Policy pages** (CMS collection *Policy pages*): each file in `content/pages/` is published at `/<slug>/` and linked from the footer when its slug is one of the standard six.
+
+**Institution profile fields** (Education, College / University pages): location, institution type, affiliation, programmes, address, phone, email. Fill only what you have verified. Empty fields show *Not yet verified*; the College finder and the filters on the Colleges page appear automatically once values exist.
+
+**Renamed a slug?** Old filename-based URLs redirect automatically. For other old URLs, list them in **Old slugs to redirect here** (one per line).
+
+**Disclosure note**: text shown in a notice box on that page (use it when you have a relationship with the organisation described).
+
+**Verification status**: set *Last verified* (under Sources) only after you have checked the page against the official sources listed on it. Pages without a date are labelled *Not yet verified*.
+
+**Thin pages**: pages under 150 words are hidden from search engines and the sitemap until they are written properly.
+
+**Images**: after uploading new images to `/media`, run `python3 scripts/optimize-media.py` locally to create WebP and share-image versions, then commit them. Without that step the original file is used.
+

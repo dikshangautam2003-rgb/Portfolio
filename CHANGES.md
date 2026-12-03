@@ -1,3 +1,15 @@
+# Changes
+
+## Upgrade, December 2026
+
+See **UPGRADE-NOTES.md** for the full list. Highlights:
+
+- Build split into `scripts/lib/*` modules; new YAML parser (fixes truncated meta descriptions).
+- Old filename-based URLs now redirect to renamed slugs automatically (use `aliases` in the CMS for more).
+- New: Tools (8), Search, policy pages collection (`content/pages`), feed, llms.txt, IndexNow, `scripts/check.mjs`.
+- Workflow publishes only an assembled `_site/`.
+- `.pages.yml`: institution profile fields, `disclosure`, `aliases`, extra blog categories, Policy pages collection.
+
 # Restructure: what changed and how to roll back
 
 ## Files changed

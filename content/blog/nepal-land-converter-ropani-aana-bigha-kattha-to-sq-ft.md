@@ -4,7 +4,7 @@ slug: land-converter-nepal
 description: Convert Ropani, Aana, Paisa, Daam, Bigha, Kattha and Dhur into
   square feet, square metres, acres and hectares using our free Nepal land
   converter.
-category: Content
+category: Education
 date: 2026-11-27
 published: true
 search_strategy:

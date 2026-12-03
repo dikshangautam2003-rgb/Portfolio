@@ -146,7 +146,11 @@ content:
             - Website
             - Content
             - Digital Marketing
+            - Strategy
             - Education
+            - Careers
+            - Study Abroad
+            - Technology & Learning
 
       - name: date
         label: Publish date
@@ -348,6 +352,59 @@ content:
         label: Official website / source
         type: string
 
+      # ----------------------------
+      # Institution profile (College / University pages only)
+      # Only fill in what you have verified. Empty fields show "Not yet verified"
+      # and the College finder / list filters appear automatically once filled.
+      # ----------------------------
+
+      - name: location
+        label: Location (city / district)
+        type: string
+
+      - name: institution_type
+        label: Institution type
+        type: select
+        options:
+          values:
+            - "+2 college"
+            - "Bachelor's college"
+            - University
+            - Affiliated college
+            - Other
+
+      - name: affiliation
+        label: University / board affiliation
+        type: string
+
+      - name: programmes
+        label: Programmes offered (comma separated)
+        type: text
+
+      - name: address
+        label: Address (verified)
+        type: string
+
+      - name: phone
+        label: Phone (verified)
+        type: string
+
+      - name: email
+        label: Email (verified)
+        type: string
+
+      # ----------------------------
+      # Transparency and redirects
+      # ----------------------------
+
+      - name: disclosure
+        label: Disclosure note (shown on the page, e.g. a relationship with this organisation)
+        type: text
+
+      - name: aliases
+        label: Old slugs to redirect here (one per line)
+        type: text
+
 
       # ----------------------------
       # Education hierarchy
@@ -444,3 +501,56 @@ content:
 
     operations:
       delete: true
+
+
+  # ============================================================
+  # POLICY & TRANSPARENCY PAGES  (published at /<slug>/)
+  # ============================================================
+
+  - name: pages
+    label: Policy pages
+    type: collection
+    path: content/pages
+    filename: "{slug}.md"
+
+    fields:
+
+      - name: title
+        label: Page title
+        type: string
+        required: true
+
+      - name: slug
+        label: URL slug (e.g. privacy-policy)
+        type: string
+        required: true
+
+      - name: description
+        label: Short description (shown under the title and in search results)
+        type: text
+        required: true
+
+      - name: updated
+        label: Last updated
+        type: date
+
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+
+      - name: aliases
+        label: Old slugs to redirect here (one per line)
+        type: text
+
+      - name: body
+        label: Page content
+        type: rich-text
+        required: true
+
+    view:
+      primary: title
+      fields:
+        - title
+        - updated
+
