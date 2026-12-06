@@ -50,6 +50,11 @@ jobs:
         continue-on-error: true
         run: node scripts/check.mjs _site
 
+      # Scores every guide for SEO (keyword, headings, links, trust, readability). Report only: shown in the run summary.
+      - name: SEO analysis report
+        continue-on-error: true
+        run: node scripts/seo-check.mjs --summary >> "$GITHUB_STEP_SUMMARY"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

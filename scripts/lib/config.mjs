@@ -88,3 +88,7 @@ export const POLICY_FOOTER = ['editorial-policy', 'research-methodology', 'corre
 
 // Blog: these categories are "Professional insights"; everything else counts as education knowledge.
 export const PRO_CATEGORIES = ['SEO & Search', 'Website', 'Content', 'Digital Marketing', 'Strategy'];
+
+// Show the short description as a visible line under the page title?  (The meta description in <head> is separate and always used for Google.)
+// An optional "Subtitle" field in the CMS is always shown when filled in.
+export const SHOW_DESCRIPTION_UNDER_TITLE = { blog: false, education: true };

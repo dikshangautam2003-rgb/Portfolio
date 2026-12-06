@@ -15,10 +15,12 @@ components:
 
       - name: title
         label: SEO title
+        description: "30 to 60 characters. Start with the main keyword. For 'best' pages include the year."
         type: string
 
       - name: description
         label: Meta description
+        description: "110 to 160 characters. Include the keyword once and say what the reader gets. Do not copy the first paragraph."
         type: text
 
 
@@ -33,10 +35,12 @@ components:
 
       - name: primary_keyword
         label: Primary keyword
+        description: "Type ONLY the keyword (for example: best BBA colleges in Nepal). Do not type the words 'Primary keyword'. Check your score at /seo-checker/."
         type: string
 
       - name: secondary_keywords
         label: Secondary keywords
+        description: "One related search per line. Each should appear naturally in the page text."
         type: text
 
       - name: search_intent
@@ -66,6 +70,7 @@ components:
 
       - name: direct_answer
         label: Direct answer
+        description: "25 to 90 words that answer the main question on its own. Search engines and AI assistants quote this."
         type: text
 
       - name: key_questions
@@ -216,6 +221,21 @@ content:
       # Article
       # ----------------------------
 
+      - name: subtitle
+        label: Subtitle (optional, shown under the title)
+        description: "A short line shown under the page title. Leave empty to show nothing. This is NOT the meta description."
+        type: string
+
+      - name: image_alt
+        label: Featured image alt text
+        description: "Describe the featured image in one sentence for screen readers and Google Images. Leave empty to use the page title."
+        type: string
+
+      - name: faq_items
+        label: FAQ (one per line)
+        description: "Write each as:  Question? | Answer.  One per line. They appear as an FAQ section on the page and create FAQ structured data. Skip this if the article already has its own FAQ section."
+        type: text
+
       - name: answer_summary
         label: Answer summary
         type: text
@@ -292,12 +312,14 @@ content:
 
       - name: page_type
         label: Page type
+        description: "Use 'Best Colleges Guide' for ranking and comparison articles such as Best BBA Colleges in Nepal. Use 'College / University' only for the profile of ONE institution."
         type: select
         required: true
         options:
           values:
             - Pillar / Section guide
             - College / University
+            - Best Colleges Guide
             - Academic Course
             - Career Guide
             - Skill Course
@@ -421,6 +443,7 @@ content:
 
       - name: related_education
         label: Related Education slugs
+        description: "Comma-separated slugs. For a Best Colleges Guide, list the college profile slugs in ranked order: they become the 'Colleges in this guide' cards and the ItemList schema."
         type: text
 
       - name: related_blog
@@ -467,6 +490,21 @@ content:
       # ----------------------------
       # Direct answer
       # ----------------------------
+
+      - name: subtitle
+        label: Subtitle (optional, shown under the title)
+        description: "A short line shown under the page title. Leave empty to show nothing. This is NOT the meta description."
+        type: string
+
+      - name: image_alt
+        label: Featured image alt text
+        description: "Describe the featured image in one sentence for screen readers and Google Images. Leave empty to use the page title."
+        type: string
+
+      - name: faq_items
+        label: FAQ (one per line)
+        description: "Write each as:  Question? | Answer.  One per line. They appear as an FAQ section on the page and create FAQ structured data. Skip this if the article already has its own FAQ section."
+        type: text
 
       - name: answer_summary
         label: Direct answer / summary

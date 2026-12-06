@@ -171,6 +171,7 @@ export function picture(url, alt, { w = 640, h = 420, sizes = '(max-width:760px)
 export function inline(text = '') {
   let s = esc(text);
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+    alt = alt.trim() || decodeURIComponent(url.split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '')).replace(/[-_]+/g, ' ');
     const u = url.replace(/&amp;/g, '&');
     return u.startsWith('/media/') ? picture(u, alt.replace(/&[a-z#0-9]+;/g, ''), { w: 960, h: 540, sizes: '(max-width:800px) 100vw, 740px' }) : `<img src="${url}" alt="${alt}" loading="lazy" decoding="async">`;
   });

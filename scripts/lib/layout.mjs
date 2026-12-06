@@ -76,7 +76,7 @@ export function siteHeader(active = '') {
   const cur = k => (active === k ? ' aria-current="page"' : '');
   return `<a class="skip-link" href="#main">Skip to content</a><header class="site-header">
 <div class="container header-inner">
-<a class="brand" href="/"><img alt="" src="/dikshan-mark-72.png" width="34" height="34"/><span class="brand-word">Dikshan <em>Gautam</em></span></a>
+<a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark-72.png" width="34" height="34"/><span class="brand-word">Dikshan <em>Gautam</em></span></a>
 <nav aria-label="Primary navigation" class="nav">
 <a class="${a('home').trim()}" href="/"${cur('home')}>Home</a>
 <div class="dropdown"><button class="${a('education').trim()}" aria-expanded="false" aria-haspopup="true" type="button">Education <span aria-hidden="true">▾</span></button>
@@ -104,7 +104,7 @@ export const setPolicyTitles = t => { policyTitles = t; };
 export function siteFooter() {
   const pol = POLICY_FOOTER.filter(s => policyTitles[s]).map(s => `<a href="/${s}/">${esc(policyTitles[s])}</a>`).join('');
   return `<footer class="site-footer"><div class="container footer-top">
-<div class="footer-brand"><a class="brand" href="/"><img alt="" src="/dikshan-mark-72.png" width="34" height="34" loading="lazy"/><span class="brand-word">Dikshan <em>Gautam</em></span></a><p>An independent education guide for Nepali students, built by Dikshan Gautam, a student and SEO specialist in Nepal.</p>
+<div class="footer-brand"><a class="brand" href="/"><img alt="Dikshan Gautam logo" src="/dikshan-mark-72.png" width="34" height="34" loading="lazy"/><span class="brand-word">Dikshan <em>Gautam</em></span></a><p>An independent education guide for Nepali students, built by Dikshan Gautam, a student and SEO specialist in Nepal.</p>
 <p class="footer-note">Not affiliated with, or endorsed by, any college, university, consultancy or government body unless a page says so.</p></div>
 <div class="footer-col"><div class="footer-label">Education</div>${secLinks()}</div>
 <div class="footer-col"><div class="footer-label">Tools</div>${TOOLS.slice(0, 6).map(t => `<a href="/tools/${t.slug}/">${esc(t.name)}</a>`).join('')}<a href="/tools/">All tools ↗</a></div>

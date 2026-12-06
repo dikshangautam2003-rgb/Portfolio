@@ -72,11 +72,12 @@ write(dir('education', 'index.html'), T.educationHomePage(ctx));
 write(dir('blog', 'index.html'), T.blogArchivePage(ctx));
 for (const x of education) write(dir('education', x.sectionObj.slug, x.slug, 'index.html'), T.educationDetail(x, ctx));
 for (const x of blog) write(dir('blog', x.slug, 'index.html'), T.blogDetail(x, ctx));
-const RESERVED = new Set(['about', 'blog', 'education', 'contact', 'services', 'tools', 'search', 'assets', 'media', 'js', 'data', 'content', 'scripts']);
+const RESERVED = new Set(['about', 'blog', 'education', 'contact', 'services', 'tools', 'search', 'assets', 'media', 'js', 'data', 'content', 'scripts', 'seo-checker']);
 for (const x of pages) if (!RESERVED.has(x.slug)) write(dir(x.slug, 'index.html'), T.policyPage(x, ctx));
 write(dir('tools', 'index.html'), toolsHub());
 for (const t of TOOLS) write(dir('tools', t.slug, 'index.html'), toolPage(t));
 write(dir('search', 'index.html'), T.searchPage(ctx));
+write(dir('seo-checker', 'index.html'), T.seoCheckerPage());
 write(dir('404.html'), T.notFoundPage());
 
 /* ---------- redirects: renamed slugs keep working ---------- */
