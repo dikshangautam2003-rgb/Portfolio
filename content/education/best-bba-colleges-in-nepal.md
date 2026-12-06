@@ -10,6 +10,13 @@ description: >-
 published: true
 date: 2026-12-05
 institution_type: Bachelor's college
+related_education: |-
+  https://dikshangautam.com.np/education/colleges-universities/ku/
+  https://dikshangautam.com.np/education/colleges-universities/uniglobe-premier-plus-two/
+related_blog: |-
+  https://dikshangautam.com.np/education/academic-courses/bbm-in-nepal/
+  https://dikshangautam.com.np/education/academic-courses/bba-in-nepal/
+  https://dikshangautam.com.np/education/academic-courses/bbs-in-nepal/
 search_strategy:
   primary_keyword: Best BBA Colleges in Nepal
   secondary_keywords: |-
