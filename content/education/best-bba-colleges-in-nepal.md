@@ -10,7 +10,7 @@ description: >-
 published: true
 date: 2026-12-05
 search_strategy:
-  primary_keyword: Primary keyword  Best BBA Colleges in Nepal
+  primary_keyword: Best BBA Colleges in Nepal
   secondary_keywords: |-
     Top 10 BBA Colleges in Nepal
     BBA Colleges in Nepal
