@@ -129,7 +129,7 @@ ai_content:
 sources:
   last_verified: 2026-12-05
 seo:
-  title: Best BBA Colleges in Nepal 2027 | Compare College, Fees and Requirements
+  title: Best BBA Colleges in Nepal 2027 | Compare Colleges in Nepal
   description: >-
     Explore the best BBA colleges in Nepal, compairing academic programmes,
     fees, admission requirements, scholarships and career opportunities.
