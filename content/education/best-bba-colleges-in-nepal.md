@@ -2,13 +2,14 @@
 title: Best BBA Colleges in Nepal
 slug: best-bba-colleges-in-nepal
 section: Colleges & Universities
-page_type: College / University
+page_type: Best Colleges Guide
 description: >-
   Explore the best BBA colleges in Nepal, comparing university affiliations,
   locations, academic programmes, fees, admission requirements, scholarships and
   career opportunities.
 published: true
 date: 2026-12-05
+institution_type: Bachelor's college
 search_strategy:
   primary_keyword: Best BBA Colleges in Nepal
   secondary_keywords: |-
