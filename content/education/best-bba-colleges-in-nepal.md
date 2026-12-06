@@ -1,5 +1,5 @@
 ---
-title: Best BBA Colleges in Nepal
+title: Best BBA Colleges in Nepal 2027
 slug: best-bba-colleges-in-nepal
 section: Colleges & Universities
 page_type: Best Colleges Guide
