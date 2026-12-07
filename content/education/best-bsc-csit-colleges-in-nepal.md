@@ -8,6 +8,7 @@ description: >-
   affiliated colleges, locations, fees, admission and facilities.
 published: true
 date: 2026-12-06
+institution_type: Bachelor's college
 search_strategy:
   primary_keyword: "Best BSc CSIT Colleges "
   secondary_keywords: |-
@@ -85,10 +86,13 @@ ai_content:
 sources:
   last_verified: 2026-12-06
 seo:
-  title: "Best BSc CSIT Colleges in Nepal 2026: Top 10 & Fees"
+  title: "Best BSc CSIT Colleges in Nepal 2027: Top 10 & Fees"
   description: >-
     Explore the best BSc CSIT colleges in Nepal. Compare TU constituent and
     affiliated colleges, locations, fees, admission and facilities.
+image_alt: >-
+  list of best bsc csit colleges in nepal that provide best academic experience
+  along with career guidance
 ---
 # Best BSc CSIT Colleges in Nepal: Top 10, Fees and Admission Guide
 
