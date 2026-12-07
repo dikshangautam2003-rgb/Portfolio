@@ -1,5 +1,5 @@
 ---
-title: Bachelor of Information Technology (BIT) in Nepa
+title: Bachelor of Information Technology (BIT) in Nepal
 slug: bit-in-nepal
 section: Colleges & Universities
 page_type: College / University
