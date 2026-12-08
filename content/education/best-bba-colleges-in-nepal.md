@@ -21,6 +21,7 @@ search_strategy:
   primary_keyword: Best BBA Colleges in Nepal
   secondary_keywords: |-
     Top 10 BBA Colleges in Nepal
+    bba college in nepal
     BBA Colleges in Nepal
     Best BBA College in Nepal
     BBA Colleges in Kathmandu
