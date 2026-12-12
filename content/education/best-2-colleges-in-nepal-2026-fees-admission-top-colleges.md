@@ -8,6 +8,7 @@ description: >-
   Law. Compare colleges, fees, admission requirements and facilities.
 published: true
 date: 2026-12-11
+institution_type: +2 college
 search_strategy:
   primary_keyword: Best +2 Colleges in Nepal
   secondary_keywords: |-
